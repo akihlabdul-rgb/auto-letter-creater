@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auto Letter Creator</title>
+</head>
+<body>
+
+<h2>Auto Letter Creator</h2>
+
+<label>Your Name:</label><br>
+<input type="text" id="name"><br><br>
+
+<label>Recipient:</label><br>
+<input type="text" id="recipient"><br><br>
+
+<label>Purpose:</label><br>
+<input type="text" id="purpose"><br><br>
+
+<button onclick="generateLetter()">Generate Letter</button>
+
+<h3>Generated Letter:</h3>
+<textarea id="output" rows="12" cols="60"></textarea>
+
+<script>
+function generateLetter() {
+    let name = document.getElementById("name").value;
+    let recipient = document.getElementById("recipient").value;
+    let purpose = document.getElementById("purpose").value;
+
+    let letter =
+`Dear ${recipient},
+
+I hope you are doing well.
+
+I am writing this letter regarding ${purpose}. I would appreciate your attention to this matter and look forward to your positive response.
+
+Thank you for your time and consideration.
+
+Sincerely,
+${name}`;
+
+    document.getElementById("output").value = letter;
+}
+</script>
+
+</body>
+</html>
